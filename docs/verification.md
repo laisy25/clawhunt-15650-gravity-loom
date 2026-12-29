@@ -11,6 +11,8 @@ not the final six-level task package.
 - Vite 7.1.12 (production build/preview)
 - playwright-core 1.56.1
 - Google Chrome 159.0.8154.113, headless, SwiftShader / WebGL2
+- GitHub Pages demo: <https://laisy25.github.io/clawhunt-15650-gravity-loom/>
+  (built by the repository's `pages.yml` workflow from the same `dist/`)
 
 ## Commands and raw results
 

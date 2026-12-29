@@ -2,6 +2,9 @@
 
 **PlayCanvas 2.25 + cannon-es 0.20 · 2.5D 物理解谜 · 竞标阶段垂直切片**
 
+**在线试玩：** <https://laisy25.github.io/clawhunt-15650-gravity-loom/>  
+**公开仓库：** <https://github.com/laisy25/clawhunt-15650-gravity-loom>
+
 > **边界先写在前面：** 这是一个可运行、可自动验收的 2 关竞标切片，不是最终六关题包。它已经验证了 PlayCanvas 渲染、cannon-es 刚体、固定 60 Hz 规则层、四向重力、晶体门槛、锁存配重/闸门、移动等离子束、暂停/重开/本地最佳，以及 Node 与 Chromium 的同状态重放。原始需求定稿、六关完整关卡、起始素材拆分、Agent 试玩方案、逐条验收 rubric、完整证据与来源授权文档会在中标后补入同一仓库。本仓库不冒充已完成交付。
 
 ![第一关初始画面](evidence/01-level1.png)
