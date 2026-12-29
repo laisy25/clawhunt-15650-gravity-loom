@@ -1,0 +1,27 @@
+﻿
+> gravity-loom@0.1.0 test
+> node tests/core.test.mjs
+
+PASS  two levels and two reference routes are present
+PASS  fixed step advances exactly 60 ticks per simulated second
+PASS  L1 reference route wins with three crystals
+PASS  L2 reference route wins with three crystals
+PASS  repeat gravity does not increment the flip counter
+PASS  invalid gravity direction is rejected
+PASS  reset restores the initial level state
+PASS  reference routes are deterministic across fresh runs
+PASS  a terminal state freezes the simulation clock
+PASS  L2 crate latches the plate and opens the gate
+PASS  L2 gate stays open after the crate leaves the plate
+PASS  L2 moving plasma beam can fail the run
+PASS  L2 without all crystals does not win
+PASS  crystal order is reported as a stable flag list
+PASS  moving hazard interpolation is deterministic
+PASS  state includes a complete replayable core contract
+PASS  three-star rule is based on both flips and simulated time
+PASS  best-record merge keeps the strongest result
+PASS  every gravity direction maps to a unit vector
+PASS  playRoute applies tick-zero actions before the first step
+PASS  time and tick always agree at the fixed 60 Hz step
+
+21/21 passed

@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "engine": "2.25.0",
+    "physics": "cannon-es",
+    "renderer": "webgl2",
+    "levels": [
+      {
+        "id": "L1",
+        "name": "第一梭",
+        "parFlips": 5,
+        "parTime": 5
+      },
+      {
+        "id": "L2",
+        "name": "锁存配重",
+        "parFlips": 3,
+        "parTime": 5
+      }
+    ],
+    "errors": []
+  }
+}

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#05080f" />
+    <title>GRAVITY LOOM · 重力织机</title>
+    <link rel="icon" href="data:," />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #05080f;
+        --panel: rgba(9, 15, 25, 0.76);
+        --line: rgba(143, 194, 214, 0.2);
+        --line-strong: rgba(143, 194, 214, 0.42);
+        --ink: #e9f3f7;
+        --muted: #8297a8;
+        --cyan: #67e8f1;
+        --cyan-soft: rgba(103, 232, 241, 0.17);
+        --amber: #f1bd73;
+        --amber-soft: rgba(241, 189, 115, 0.16);
+        --red: #ff6f65;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+        --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+      }
+      body { -webkit-font-smoothing: antialiased; }
+      button { font: inherit; color: inherit; }
+      #app { position: fixed; inset: 0; isolation: isolate; }
+      #stage {
+        position: absolute; inset: 0;
+        width: 100%; height: 100%;
+        display: block;
+        outline: none;
+      }
+      #vignette {
+        position: absolute; inset: 0;
+        pointer-events: none;
+        z-index: 1;
+        background:
+          radial-gradient(circle at 50% 46%, transparent 42%, rgba(1, 4, 9, 0.42) 100%),
+          repeating-linear-gradient(0deg, rgba(255,255,255,0.014) 0 1px, transparent 1px 3px);
+        mix-blend-mode: screen;
+      }
+      .hud {
+        position: absolute; left: 0; right: 0;
+        z-index: 3;
+        display: flex; align-items: flex-start; justify-content: space-between;
+        gap: 18px;
+        padding: 18px 24px;
+        pointer-events: none;
+      }
+      #hud-top { top: 0; background: linear-gradient(180deg, rgba(3, 7, 13, 0.74), transparent); }
+      #hud-bottom { bottom: 0; align-items: flex-end; background: linear-gradient(0deg, rgba(3, 7, 13, 0.72), transparent); }
+      .brand { display: flex; align-items: center; gap: 12px; min-width: 210px; }
+      .sigil {
+        width: 38px; height: 38px;
+        border: 1px solid var(--line-strong);
+        border-radius: 50%;
+        position: relative;
+        box-shadow: inset 0 0 18px rgba(103, 232, 241, 0.12);
+      }
+      .sigil::before {
+        content: ""; position: absolute; inset: 7px;
+        border-radius: 50%;
+        border: 1px solid var(--amber);
+        opacity: 0.78;
+      }
+      .sigil::after {
+        content: ""; position: absolute; left: 50%; top: -5px; bottom: -5px;
+        width: 1px; transform: translateX(-50%);
+        background: linear-gradient(transparent, var(--cyan), transparent);
+        opacity: 0.7;
+      }
+      .brand h1 {
+        margin: 0; font-size: 15px; letter-spacing: 0.22em;
+        font-weight: 600; color: #f4fbfd;
+      }
+      .brand p {
+        margin: 4px 0 0; font-size: 10px; letter-spacing: 0.16em;
+        color: var(--muted);
+      }
+      .level-tabs { display: flex; gap: 8px; pointer-events: auto; margin-top: 2px; }
+      .level-tab {
+        border: 1px solid var(--line);
+        background: rgba(6, 12, 20, 0.62);
+        border-radius: 6px;
+        min-width: 72px;
+        padding: 7px 10px 6px;
+        cursor: pointer;
+        text-align: left;
+        transition: border-color 120ms ease, background 120ms ease, transform 120ms ease;
+      }
+      .level-tab:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+      .level-tab[aria-current="true"] {
+        border-color: rgba(103, 232, 241, 0.72);
+        background: var(--cyan-soft);
+        box-shadow: 0 0 18px rgba(103, 232, 241, 0.08);
+      }
+      .level-tab b { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; color: var(--muted); }
+      .level-tab span { display: block; margin-top: 3px; font-size: 11px; color: #d7e7ee; }
+      .level-tab i { display: block; margin-top: 3px; font-style: normal; font-size: 10px; color: var(--amber); letter-spacing: 0.12em; }
+      .stats { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+      .stat {
+        min-width: 64px;
+        padding: 7px 10px 6px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--panel);
+        text-align: right;
+      }
+      .stat span { display: block; font-family: var(--mono); font-size: 8px; letter-spacing: 0.18em; color: var(--muted); }
+      .stat strong { display: block; margin-top: 3px; font-family: var(--mono); font-size: 13px; font-weight: 500; color: #effcff; }
+      .stat strong.warn { color: var(--red); }
+      #hint {
+        position: absolute; z-index: 3; left: 50%; top: 88px;
+        transform: translateX(-50%);
+        max-width: min(520px, 54vw);
+        padding: 8px 14px;
+        border-left: 2px solid rgba(241, 189, 115, 0.58);
+        border-right: 2px solid rgba(241, 189, 115, 0.18);
+        background: linear-gradient(90deg, transparent, rgba(5, 10, 18, 0.68), transparent);
+        color: #b9cbd4;
+        font-size: 12px;
+        line-height: 1.65;
+        text-align: center;
+        pointer-events: none;
+      }
+      #hint b { color: var(--amber); font-weight: 500; }
+      .pad {
+        display: grid;
+        grid-template-columns: repeat(3, 38px);
+        grid-template-rows: repeat(3, 38px);
+        gap: 5px;
+        pointer-events: auto;
+      }
+      .pad button, .action, .status button {
+        border: 1px solid var(--line);
+        background: rgba(7, 13, 22, 0.8);
+        border-radius: 6px;
+        cursor: pointer;
+        transition: border-color 120ms ease, background 120ms ease;
+      }
+      .pad button:hover, .action:hover, .status button:hover { border-color: var(--line-strong); background: rgba(16, 27, 42, 0.9); }
+      .pad button:focus-visible, .action:focus-visible, .status button:focus-visible, .level-tab:focus-visible {
+        outline: 2px solid var(--cyan); outline-offset: 2px;
+      }
+      .pad button { font-family: var(--mono); font-size: 15px; color: #d9f6fb; }
+      .pad .pad-up { grid-column: 2; grid-row: 1; }
+      .pad .pad-left { grid-column: 1; grid-row: 2; }
+      .pad .pad-core {
+        grid-column: 2; grid-row: 2;
+        display: grid; place-items: center;
+        border: 1px solid rgba(241, 189, 115, 0.45);
+        border-radius: 50%;
+        color: var(--amber);
+        font-family: var(--mono); font-size: 10px;
+        background: rgba(24, 18, 20, 0.7);
+        pointer-events: none;
+      }
+      .pad .pad-right { grid-column: 3; grid-row: 2; }
+      .pad .pad-down { grid-column: 2; grid-row: 3; }
+      .control-stack { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+      #hud-bottom .pad { margin: 0 auto; }
+      #hud-bottom > .actions { align-self: flex-end; }
+      .controls { font-size: 10px; color: #8fa5b5; line-height: 1.8; }
+      .controls kbd {
+        display: inline-block;
+        border: 1px solid var(--line);
+        border-bottom-color: var(--line-strong);
+        border-radius: 3px;
+        padding: 0 4px;
+        font-family: var(--mono); font-size: 9px; color: #d5e6ec;
+        background: rgba(9, 15, 25, 0.8);
+      }
+      .actions { display: flex; gap: 6px; pointer-events: auto; }
+      .action {
+        padding: 7px 10px;
+        font-size: 10px;
+        letter-spacing: 0.06em;
+        color: #cfe1e8;
+      }
+      .action b { color: var(--amber); font-family: var(--mono); font-weight: 500; }
+      .action[aria-pressed="true"] { border-color: rgba(103, 232, 241, 0.6); color: var(--cyan); }
+      .status {
+        position: absolute; z-index: 4; left: 50%; top: 50%;
+        width: min(430px, calc(100vw - 36px));
+        transform: translate(-50%, -50%) translateY(8px);
+        padding: 26px 26px 22px;
+        border: 1px solid var(--line-strong);
+        border-radius: 10px;
+        background: rgba(4, 9, 16, 0.93);
+        box-shadow: 0 26px 70px rgba(0, 0, 0, 0.54), inset 0 0 42px rgba(103, 232, 241, 0.035);
+        text-align: center;
+        opacity: 0; pointer-events: none;
+        transition: opacity 160ms ease, transform 160ms ease;
+      }
+      .status[data-visible="true"] {
+        opacity: 1; pointer-events: auto;
+        transform: translate(-50%, -50%) translateY(0);
+      }
+      .status .eyebrow { font-family: var(--mono); font-size: 9px; letter-spacing: 0.24em; color: var(--cyan); }
+      .status h2 { margin: 8px 0 4px; font-size: 24px; letter-spacing: 0.08em; font-weight: 500; }
+      .status p { margin: 8px 0 0; color: #a9bdc8; font-size: 12px; line-height: 1.7; }
+      .status .stars { margin: 10px 0 2px; color: var(--amber); font-size: 22px; letter-spacing: 0.22em; }
+      .status .status-actions { display: flex; gap: 8px; justify-content: center; margin-top: 18px; }
+      .status button { padding: 9px 14px; font-size: 11px; color: #e4f6fa; }
+      .status button.primary { border-color: rgba(103, 232, 241, 0.6); background: rgba(103, 232, 241, 0.1); }
+      .toast {
+        position: absolute; z-index: 3; left: 50%; bottom: 112px;
+        transform: translateX(-50%);
+        padding: 7px 12px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: rgba(5, 10, 18, 0.82);
+        color: #d3e7ee;
+        font-size: 11px;
+        opacity: 0;
+        transition: opacity 150ms ease;
+        pointer-events: none;
+      }
+      .toast[data-visible="true"] { opacity: 1; }
+      @media (max-width: 900px) {
+        .hud { padding: 12px 14px; }
+        .stats .stat:nth-child(1), .stats .stat:nth-child(5) { display: none; }
+        .brand p { display: none; }
+        .brand h1 { font-size: 12px; letter-spacing: 0.14em; }
+        .level-tabs { margin-top: 0; }
+        .level-tab { min-width: 58px; padding: 5px 7px; }
+        .level-tab span { font-size: 10px; }
+        #hint { left: 50%; top: 68px; max-width: 70vw; font-size: 11px; }
+        #hud-bottom { padding: 10px 14px; }
+        .controls { display: none; }
+        .pad { grid-template-columns: repeat(3, 34px); grid-template-rows: repeat(3, 34px); }
+        .toast { bottom: 150px; }
+      }
+      @media (max-width: 560px) {
+        .level-tabs { position: absolute; left: 14px; top: 62px; }
+        .stats { margin-left: auto; }
+        .stats .stat { min-width: 48px; padding: 5px 7px; }
+        .stats .stat strong { font-size: 11px; }
+        #hint { top: 104px; max-width: 84vw; }
+        .brand { min-width: 0; }
+        .brand h1 { font-size: 10px; }
+        .sigil { width: 28px; height: 28px; }
+        .status { padding: 20px 16px 18px; }
+        .status h2 { font-size: 20px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="stage" tabindex="0" aria-label="Gravity Loom playfield. Use arrow keys or W A S D to choose gravity, R to restart, P to pause, M to mute."></canvas>
+      <div id="vignette"></div>
+
+      <header id="hud-top" class="hud">
+        <div class="brand">
+          <div class="sigil" aria-hidden="true"></div>
+          <div>
+            <h1>GRAVITY LOOM</h1>
+            <p>重力织机 · RECONSTRUCTION PROTOCOL</p>
+          </div>
+        </div>
+        <nav id="levelTabs" class="level-tabs" aria-label="关卡选择"></nav>
+        <div class="stats" aria-live="off">
+          <div class="stat"><span>核心编号</span><strong id="statLevel">L1</strong></div>
+          <div class="stat"><span>晶体</span><strong id="statCrystals">0/3</strong></div>
+          <div class="stat"><span>翻转</span><strong id="statFlips">0</strong></div>
+          <div class="stat"><span>时间</span><strong id="statTime">0.00</strong></div>
+          <div class="stat"><span>标准</span><strong id="statPar">—</strong></div>
+        </div>
+      </header>
+
+      <div id="hint" aria-live="polite"></div>
+
+      <div id="status" class="status" data-visible="false" role="dialog" aria-modal="false" aria-labelledby="statusTitle">
+        <div class="eyebrow" id="statusEyebrow">CHAMBER COMPLETE</div>
+        <h2 id="statusTitle">收纬完成</h2>
+        <div class="stars" id="statusStars" aria-hidden="true"></div>
+        <p id="statusBody"></p>
+        <div class="status-actions">
+          <button id="statusRestart" type="button">重开本关 <span aria-hidden="true">R</span></button>
+          <button id="statusNext" class="primary" type="button">下一关 <span aria-hidden="true">Enter</span></button>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" data-visible="false"></div>
+
+      <footer id="hud-bottom" class="hud">
+        <div class="control-stack">
+          <div class="controls">
+            <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> / <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 切换重力<br />
+            <kbd>R</kbd> 重开 · <kbd>P</kbd> 暂停 · <kbd>M</kbd> 静音 · <kbd>Enter</kbd> 下一关
+          </div>
+        </div>
+        <div class="pad" aria-label="屏幕重力控制">
+          <button class="pad-up" type="button" data-dir="up" aria-label="重力向上">↑</button>
+          <button class="pad-left" type="button" data-dir="left" aria-label="重力向左">←</button>
+          <div class="pad-core" aria-hidden="true" id="padCore">G</div>
+          <button class="pad-right" type="button" data-dir="right" aria-label="重力向右">→</button>
+          <button class="pad-down" type="button" data-dir="down" aria-label="重力向下">↓</button>
+        </div>
+        <div class="actions">
+          <button id="btnReset" class="action" type="button"><b>R</b> 重开</button>
+          <button id="btnPause" class="action" type="button" aria-pressed="false"><b>P</b> 暂停</button>
+          <button id="btnMute" class="action" type="button" aria-pressed="false"><b>M</b> 静音</button>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

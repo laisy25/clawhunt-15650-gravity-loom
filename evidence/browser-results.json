@@ -1,0 +1,150 @@
+{
+  "status": "PASS",
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "engine": "2.25.0",
+    "physics": "cannon-es",
+    "renderer": "webgl2",
+    "node": "test mode"
+  },
+  "checks": [
+    {
+      "name": "PlayCanvas boots the production build with WebGL2",
+      "status": "PASS"
+    },
+    {
+      "name": "the two levels and their metadata are exposed to the client",
+      "status": "PASS"
+    },
+    {
+      "name": "real keyboard input changes gravity and does not double-count repeats",
+      "status": "PASS"
+    },
+    {
+      "name": "the fixed-step test API advances exactly 60 ticks per second",
+      "status": "PASS"
+    },
+    {
+      "name": "L1 reference route wins in the browser and shows a three-star overlay",
+      "status": "PASS"
+    },
+    {
+      "name": "L2 reference route wins and latches the plate/gate in the browser",
+      "status": "PASS"
+    },
+    {
+      "name": "the browser and Node simulations produce the same route states",
+      "status": "PASS"
+    },
+    {
+      "name": "best results are persisted and reflected in the level tabs",
+      "status": "PASS"
+    },
+    {
+      "name": "real-time pause freezes the simulation clock and resumes cleanly",
+      "status": "PASS"
+    },
+    {
+      "name": "the 1280, 1024 and 390 px viewports do not overflow horizontally",
+      "status": "PASS"
+    },
+    {
+      "name": "the initial and mobile views render and can be captured",
+      "status": "PASS"
+    },
+    {
+      "name": "the page made no cross-origin HTTP requests",
+      "status": "PASS"
+    },
+    {
+      "name": "the browser reported no console errors or page errors",
+      "status": "PASS"
+    }
+  ],
+  "nodeBrowserDeterminism": {
+    "L1": {
+      "tick": 268,
+      "time": 4.466666666666667,
+      "gravity": "right",
+      "flips": 5,
+      "state": "won",
+      "failureReason": null,
+      "crystals": {
+        "collected": 3,
+        "total": 3,
+        "flags": [
+          true,
+          true,
+          true
+        ]
+      },
+      "plates": [],
+      "gates": [],
+      "crates": [],
+      "movingHazards": [],
+      "core": {
+        "x": 7.720003014996989,
+        "y": -0.6513341159795123,
+        "vx": -1.8512968935624485e-14,
+        "vy": -1.1140554519365917,
+        "radius": 0.28
+      }
+    },
+    "L2": {
+      "tick": 220,
+      "time": 3.6666666666666665,
+      "gravity": "right",
+      "flips": 3,
+      "state": "won",
+      "failureReason": null,
+      "crystals": {
+        "collected": 3,
+        "total": 3,
+        "flags": [
+          true,
+          true,
+          true
+        ]
+      },
+      "plates": [
+        true
+      ],
+      "gates": [
+        true
+      ],
+      "crates": [
+        {
+          "x": -1.7058654856525812,
+          "y": 0.3460433948997661,
+          "vx": -0.0016921779739888232,
+          "vy": -0.0022692625962411764
+        }
+      ],
+      "movingHazards": [
+        {
+          "x": 4,
+          "y": -2.91530793878683,
+          "w": 0.5,
+          "h": 1
+        }
+      ],
+      "core": {
+        "x": 6.468039172406176,
+        "y": -3.7199375518512854,
+        "vx": 16.353105901738278,
+        "vy": 0.00005582406664875117,
+        "radius": 0.28
+      }
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "httpOrigins": [
+    "http://127.0.0.1:43150"
+  ]
+}

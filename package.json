@@ -1,0 +1,26 @@
+{
+  "name": "gravity-loom",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Gravity Loom - an original PlayCanvas 2.5D physics-puzzle task package (bid-stage slice)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 43150",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 43150 --strictPort",
+    "start": "node scripts/static-server.mjs",
+    "test": "node tests/core.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:all": "npm test && npm run test:browser",
+    "verify": "npm run build && npm test && npm run test:browser",
+    "capture": "npm run build && node scripts/capture-evidence.mjs"
+  },
+  "dependencies": {
+    "cannon-es": "0.20.0",
+    "playcanvas": "2.25.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.56.1",
+    "vite": "7.1.12"
+  }
+}
