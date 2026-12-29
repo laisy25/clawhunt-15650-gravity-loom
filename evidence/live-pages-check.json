@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "url": "https://laisy25.github.io/clawhunt-15650-gravity-loom/?test=1",
+  "meta": {
+    "engine": "2.25.0",
+    "physics": "cannon-es",
+    "renderer": "webgl2",
+    "title": "GRAVITY LOOM · 重力织机"
+  },
+  "route": {
+    "state": "won",
+    "crystals": 3,
+    "flips": 5,
+    "time": 4.466666666666667
+  },
+  "errors": []
+}

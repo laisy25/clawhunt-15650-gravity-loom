@@ -28,6 +28,7 @@
 | 真 Chromium 验收 | `npm run test:browser` | **13 / 13 通过**：真实键盘、P 暂停冻结、两关预设路线、Node ↔ 浏览器逐状态一致、本地最佳、扫码截图、1360/1024/390 px 无横向溢出、零 console/page error、零跨源请求 |
 | 预设路线 | `src/solutions.js` | L1 五翻转 / 4.47 s；L2 三翻转 / 3.67 s；均为三晶体并通关 |
 | Node ↔ Chrome | `npm run test:browser` | 两关参考路线的 `tick/time/flips/crystals/plates/gates/crates/core` 完全一致 |
+| 公开 Pages 复验 | `npm run check:live` | PASS：线上构建为 PlayCanvas 2.25.0 / WebGL2，L1 参考路线通关（5 翻转、4.47 s），0 console/page error |
 
 当前切片已经实现的可玩规则：
 

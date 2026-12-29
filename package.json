@@ -13,7 +13,8 @@
     "test:browser": "node tests/browser.mjs",
     "test:all": "npm test && npm run test:browser",
     "verify": "npm run build && npm test && npm run test:browser",
-    "capture": "npm run build && node scripts/capture-evidence.mjs"
+    "capture": "npm run build && node scripts/capture-evidence.mjs",
+    "check:live": "node scripts/check-live.mjs"
   },
   "dependencies": {
     "cannon-es": "0.20.0",

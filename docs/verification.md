@@ -22,6 +22,7 @@ not the final six-level task package.
 | `npm run build` | `dist/` built; PlayCanvas runtime bundled | see terminal/committed `dist/` |
 | `npm run test:browser` | 13/13 passed | `evidence/browser-results.json` |
 | `node scripts/capture-evidence.mjs` | PASS, 0 console errors | `evidence/capture.json` |
+| `npm run check:live` | PASS on the public Pages build | `evidence/live-pages-check.json` |
 
 `npm run test:browser` launches a local Vite preview server, opens the built
 page in headless Chrome, and checks the production bundle (not the dev server).
